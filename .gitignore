@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+TestResults/
+packages/
+
+# Local plugin data
+badges.txt
+references/*.dll
+
+# Build artifacts
+*.nupkg
+*.snupkg

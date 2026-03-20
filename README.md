@@ -65,43 +65,6 @@ CustomBadgesExiled/
   README.md
 ```
 
-## 构建 / Build
-
-1. Install a .NET SDK that can build `net48` projects.
-2. Copy the required EXILED/SCPSL dependency DLL files into `references/`.
-3. Build in Release mode.
-
-需要准备的 DLL / Required DLLs:
-
-```txt
-CommandSystem.dll
-Exiled.API.dll
-Exiled.Events.dll
-Exiled.Permissions.Extensions.dll
-MEC.dll
-```
-
-构建命令 / Build command:
-
-```powershell
-dotnet build -c Release
-```
-
-如果你想把依赖放到别的位置 / If you prefer another location for the DLLs:
-
-```powershell
-dotnet build -c Release -p:ExiledReferencesDir="D:\SCPSL\References"
-```
-
-## 发布到 GitHub / Publish To GitHub
-
-建议步骤 / Suggested steps:
-
-1. Replace `YourName` in `CustomBadgesExiled.csproj` and `Plugin.cs`.
-2. Make sure the referenced EXILED DLLs match your server version.
-3. Add screenshots or a demo GIF to the repository if you want a nicer project page.
-4. Tag releases with the EXILED/SCPSL version in the release notes.
-
 ## 说明 / Notes
 
 - This project refactors the original script into a maintainable plugin layout.

@@ -9,8 +9,11 @@ TestResults/
 packages/
 
 # Local plugin data
+# Note: badges.txt has no separator, so it matches at any depth.
 badges.txt
-references/*.dll
+# 'references/*.dll' would be anchored to the repo root; '**/' keeps it working
+# now that the projects live under src/.
+**/references/*.dll
 
 # Build artifacts
 *.nupkg

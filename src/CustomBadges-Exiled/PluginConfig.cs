@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using Exiled.API.Interfaces;
 
 namespace CustomBadgesExiled;
@@ -19,8 +18,8 @@ public sealed class PluginConfig : IConfig
     [Description("Optional fallback group name for old setups.")]
     public string LegacyOwnerGroupName { get; set; } = "owner";
 
-    [Description("Storage file for badge data.")]
-    public string BadgeFilePath { get; set; } = Path.Combine("Configs", "CustomBadges", "badges.txt");
+    [Description("Storage file for badge data. A relative path is resolved against the directory that contains this plugin's config file (EXILED/Configs), so the default 'badges.txt' sits right next to the plugin's .yml config. Use an absolute path to store it somewhere else.")]
+    public string BadgeFilePath { get; set; } = "badges.txt";
 
     [Description("Seconds between rainbow color updates.")]
     public float RainbowInterval { get; set; } = 1f;

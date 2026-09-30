@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CustomBadges-LabAPI</AssemblyName>
+    <RootNamespace>CustomBadgesLabAPI</RootNamespace>
+    <Version>1.1.0</Version>
+    <Authors>jikekei</Authors>
+    <Description>Custom badge plugin for SCP: Secret Laboratory using LabAPI.</Description>
+    <!-- Game assemblies ship with the SCP:SL dedicated server. Change this one path to retarget. -->
+    <ScpslManagedDir Condition="'$(ScpslManagedDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup Label="LabAPI">
+    <Reference Include="LabApi">
+      <HintPath>$(ScpslManagedDir)\LabApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Label="SCP:SL / engine">
+    <!-- CommandSystem.RemoteAdminCommandHandler lives here. -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ScpslManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- MEC (MEC.Timing / MEC.CoroutineHandle). -->
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ScpslManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CommandSystem.Core">
+      <HintPath>$(ScpslManagedDir)\CommandSystem.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror">
+      <HintPath>$(ScpslManagedDir)\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NorthwoodLib">
+      <HintPath>$(ScpslManagedDir)\NorthwoodLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(ScpslManagedDir)\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="YamlDotNet">
+      <HintPath>$(ScpslManagedDir)\YamlDotNet.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ScpslManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ScpslManagedDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

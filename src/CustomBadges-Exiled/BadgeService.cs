@@ -16,6 +16,13 @@ internal static class BadgeService
     private static PluginConfig? _config;
     private static int _currentColorIndex;
 
+    /// <summary>
+    /// Absolute path of the badge storage file. Resolved on every access so that a
+    /// relative <see cref="PluginConfig.BadgeFilePath"/> always points next to the
+    /// plugin config file, even if the config is reloaded.
+    /// </summary>
+    private static string StoragePath => BadgeRepository.ResolvePath(_config?.BadgeFilePath);
+
     public static void Register(PluginConfig config)
     {
         _config = config;
@@ -24,6 +31,11 @@ internal static class BadgeService
         Exiled.Events.Handlers.Player.Verified += OnVerified;
         Exiled.Events.Handlers.Player.Spawned += OnSpawned;
         Exiled.Events.Handlers.Player.Destroying += OnDestroying;
+
+        // Create the storage file (and its folder) right away, and load the cached badges,
+        // instead of waiting for the first round to start.
+        Log.Info($"Badge storage file: {StoragePath}");
+        Reload();
     }
 
     public static void Unregister()
@@ -47,7 +59,7 @@ internal static class BadgeService
             return;
 
         CachedBadges.Clear();
-        CachedBadges.AddRange(BadgeRepository.ReadAll(_config.BadgeFilePath));
+        CachedBadges.AddRange(BadgeRepository.ReadAll(StoragePath));
     }
 
     public static void RemoveBadge(string userId)
@@ -55,7 +67,7 @@ internal static class BadgeService
         if (_config is null)
             return;
 
-        BadgeRepository.Delete(_config.BadgeFilePath, userId);
+        BadgeRepository.Delete(StoragePath, userId);
         Reload();
 
         foreach (Player player in Player.List.Where(x => x.UserId == userId))
@@ -71,7 +83,7 @@ internal static class BadgeService
         if (_config is null)
             return;
 
-        BadgeRepository.Upsert(_config.BadgeFilePath, badge);
+        BadgeRepository.Upsert(StoragePath, badge);
         Reload();
 
         foreach (Player player in Player.List.Where(x => x.UserId == badge.UserId))

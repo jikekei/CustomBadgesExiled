@@ -1,159 +1,151 @@
-# CustomBadges
+## 功能
 
-给 SCP: Secret Laboratory 玩家按 `UserId` 设置自定义称号（昵称上方的称号文本 + 颜色）的插件，**同时提供 EXILED 与 LabAPI 两个版本**。
+- 为指定玩家设置自定义称号
+- 自定义称号文字
+- 自定义称号颜色
+- 支持彩虹动态颜色
+- 根据玩家 `UserId` 自动应用称号
+- 玩家重新进入服务器后仍然保留称号
+- 支持 RemoteAdmin 指令管理
+- 支持新增称号
+- 支持修改称号
+- 支持删除称号
+- 称号数据自动保存
+- 支持权限控制，防止普通管理员随意修改称号
+- EXILED 与 LabAPI 版本可以使用相同的称号数据
 
-Assigns custom badges (rank text + color shown above the nickname) to players by `UserId`,
-shipped in **both an EXILED and a LabAPI build**.
+---
 
-## 两个版本 / Two flavours
+# 安装
 
-两个版本功能完全一致，共用同一套称号文件格式与同一条 `cb` 指令，只是所依赖的插件框架不同：
+请先确认你的服务器使用的是 **EXILED** 还是 **LabAPI**。
 
-| | EXILED 版 | LabAPI 版 |
-|---|---|---|
-| 工程 | `src/CustomBadges-Exiled/` | `src/CustomBadges-LabAPI/` |
-| 目标框架 | `net48` | `net481` |
-| 依赖 | `Exiled.API` / `Exiled.Events` / `Exiled.Permissions` | 服务端自带 `LabApi.dll` |
-| 产物 | `CustomBadges-Exiled.dll` | `CustomBadges-LabAPI.dll` |
-| 插件 DLL 安装位置 | `%APPDATA%\SCP Secret Laboratory\EXILED\Plugins\` | `%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\<端口>\` |
-| 配置文件 | `EXILED\Configs\custombadges.yml` | `LabAPI\configs\<端口>\CustomBadges-LabAPI\config.yml` |
-| 称号数据文件 | 与配置文件同目录（`badges.txt`） | 与配置文件同目录（`badges.txt`） |
-| 插件基类 | `Exiled.API.Features.Plugin<TConfig>` | `LabApi.Loader.Features.Plugins.Plugin<TConfig>` |
+只需要安装其中一个版本，不需要同时安装两个版本。
 
-**按你的服务端装的是哪个框架选对应的 DLL 即可**；证书（称号数据）格式一致，`badges.txt` 可以直接互相复制。
+---
 
-## 功能 / Features
+## EXILED 安装
 
-- RemoteAdmin 指令 `cb`：新增 / 修改 / 删除称号。
-- 持久化到纯文本文件，一行一个称号。
-- 彩虹称号模式，颜色列表与刷新间隔可配置。
-- 基于权限的访问控制，兼容旧的 `owner` 组名判断。
-
-## 指令用法 / Command Usage
+下载：
 
 ```txt
-cb <UserId> <Title> <Color>
-cb <UserId>
-```
+CustomBadges-Exiled.dll
 
-```txt
+将插件放入：
+%APPDATA%\SCP Secret Laboratory\EXILED\Plugins\
+
+例如：
+C:\Users\Administrator\AppData\Roaming\SCP Secret Laboratory\EXILED\Plugins\
+
+放入后重启服务器。
+插件启动后会自动创建需要的配置文件和称号数据文件。
+配置文件：
+EXILED\Configs\custombadges.yml
+
+称号数据默认保存在：
+EXILED\Configs\badges.txt
+
+LabAPI 安装
+下载：
+CustomBadges-LabAPI.dll
+
+将插件放入：
+%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\<服务器端口>\
+
+例如服务器端口为：
+7777
+
+那么路径通常为：
+%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\7777\
+
+放入后重启服务器。
+插件启动后会自动创建配置文件和称号数据文件。
+配置文件：
+LabAPI\configs\<服务器端口>\CustomBadges-LabAPI\config.yml
+
+称号数据文件默认保存在对应配置目录中的：
+badges.txt
+
+使用方法
+插件提供 RemoteAdmin 指令：
+cb
+
+设置玩家称号：
+cb <UserId> <称号> <颜色>
+
+例如：
 cb 76561198000000000 VIP gold
+
+效果：
+称号：VIP
+颜色：gold
+
+彩虹称号
+将颜色设置为：
+rainbow
+
+即可使用动态彩虹称号。
+例如：
 cb 76561198000000000 Galaxy rainbow
-cb 76561198000000000          # 删除称号
-```
 
-## 称号文件格式 / Badge File Format
+玩家将获得：
+Galaxy
 
-```txt
+彩虹动态颜色称号。
+删除称号
+只输入玩家 UserId：
+cb <UserId>
+
+例如：
+cb 76561198000000000
+
+即可删除该玩家的自定义称号。
+权限
+使用 cb 管理指令需要对应的管理权限。
+默认权限：
+custombadges.manage
+
+请将该权限添加到需要使用 CustomBadges 管理指令的管理员组中。
+如果执行指令时出现：
+You need 'custombadges.manage' permission to use this command.
+
+说明当前管理员没有 CustomBadges 管理权限。
+添加：
+custombadges.manage
+
+权限后重新加载权限配置或重启服务器即可。
+称号数据
+插件会自动保存玩家称号，无需每次重启服务器后重新设置。
+默认格式：
 UserId;Title;Color
-```
 
-```txt
+例如：
 76561198000000000;VIP;gold
 76561198000000001;Galaxy;rainbow
-```
 
-## 项目结构 / Repository Structure
+一般情况下建议直接通过 cb 指令管理称号，不需要手动修改该文件。
+EXILED 与 LabAPI
+如果你的服务器安装的是：
+EXILED
 
-```txt
-CustomBadges/
-  CustomBadges.sln
-  src/
-    CustomBadges-Exiled/
-      Commands/BadgeCommand.cs
-      BadgeRepository.cs
-      BadgeService.cs
-      Plugin.cs
-      PluginConfig.cs
-      TitleInfo.cs
-      CustomBadges-Exiled.csproj
-      references/                 # 放 EXILED 的 3 个 DLL（已被 .gitignore 忽略）
-    CustomBadges-LabAPI/
-      Commands/BadgeCommand.cs
-      BadgeRepository.cs
-      BadgeService.cs
-      Plugin.cs
-      PluginConfig.cs
-      TitleInfo.cs
-      CustomBadges-LabAPI.csproj
-  README.md
-  CHANGELOG.md
-  LICENSE
-```
+使用：
+CustomBadges-Exiled.dll
 
-## 构建 / Building
+如果你的服务器安装的是：
+LabAPI
 
-需要一个 SCP:SL 服务端安装目录来提供游戏程序集。路径在各自 csproj 的 `ScpslManagedDir` 属性里，
-默认指向本机 Steam 安装位置，换机器只改这一处。
+使用：
+CustomBadges-LabAPI.dll
 
-```bash
-# 一次编译两个版本
-dotnet build CustomBadges.sln -c Release
+两个版本的称号数据格式一致。
+如果以后从 EXILED 切换到 LabAPI，或者从 LabAPI 切换到 EXILED，可以直接复制原来的：
+badges.txt
 
-# 只编某一个
-dotnet build src/CustomBadges-Exiled/CustomBadges-Exiled.csproj -c Release
-dotnet build src/CustomBadges-LabAPI/CustomBadges-LabAPI.csproj -c Release
-
-# 自定义服务端路径
-dotnet build CustomBadges.sln -c Release -p:ScpslManagedDir="D:\SCPSL\SCPSL_Data\Managed"
-```
-
-产物：
-
-```txt
-src/CustomBadges-Exiled/bin/Release/net48/CustomBadges-Exiled.dll
-src/CustomBadges-LabAPI/bin/Release/net481/CustomBadges-LabAPI.dll
-```
-
-EXILED 版额外需要把 `Exiled.API.dll` / `Exiled.Events.dll` / `Exiled.Permissions.dll`
-放进 `src/CustomBadges-Exiled/references/`（见该目录的 `README.txt`；
-LabAPI 版不需要，它直接用服务端自带的 `LabApi.dll`）。
-
-## 配置
-
-### EXILED 版
-
-`EXILED\Configs\custombadges.yml`（文件名取自插件 `Prefix`）。称号文件默认放在同目录。
-
-### LabAPI 版
-
-`LabAPI\configs\<端口>\CustomBadges-LabAPI\config.yml`（目录名取自插件 `Name`）。
-**注意**：LabAPI 里改 `Plugin.Name` 就会改配置目录。
-
-两个版本的配置项同名（LabAPI 侧 YAML 键为 snake_case）：
-
-| EXILED | LabAPI (YAML) | 说明 |
-|---|---|---|
-| `ManagePermission` | `manage_permission` | 使用 `cb` 所需权限节点 |
-| `LegacyOwnerGroupName` | `legacy_owner_group_name` | 旧配置兜底组名 |
-| `BadgeFilePath` | `badge_file_path` | 称号文件路径，相对路径相对插件配置目录解析 |
-| `RainbowInterval` | `rainbow_interval` | 彩虹变色间隔（秒） |
-| `RainbowColors` | `rainbow_colors` | 彩虹颜色列表 |
-
-两个版本都会在插件启用时自动创建称号文件所在目录与文件，并在日志里打印实际使用的完整路径；
-文件缺失不会报错，会在下次读取时重新创建。
-
-## 命名空间说明 / Why the namespaces are not `*.Exiled`
-
-程序集名是 `CustomBadges-Exiled` / `CustomBadges-LabAPI`，但 **C# 命名空间保持
-`CustomBadgesExiled` / `CustomBadgesLabAPI`**，这不是笔误。
-
-如果命名空间写成 `CustomBadges.Exiled`，那么在该命名空间内部，限定名 `Exiled.API.Features.X`
-会被解析成 `CustomBadges.Exiled.API.Features.X` 而不是 EXILED 根命名空间，直接编译失败：
-
-```txt
-error CS0234: 命名空间“CustomBadges.Exiled”中不存在类型或命名空间名“API”
-```
-
-（C# 的名字查找是**从最内层命名空间向外**进行的，先在 `CustomBadges` 里找到了成员 `Exiled` 就停下了，
-不会继续走到全局命名空间；`using Exiled.API.Features;` 和 `using Exiled = ...;` 别名都救不了。）
-唯一规避办法是给每处限定名加 `global::` 前缀——本项目里有十几处，容易漏，所以不采用。
-`CustomBadges.Exiled` 这样的命名空间只适合**不写** `Exiled.X` 限定名的插件。
-
-LabAPI 侧没有这个冲突（`LabAPI` 与 `LabApi` 大小写不同），保持对称所以两者都不带点。
-
-## 说明 / Notes
-
-- 1 个参数删除称号，3 个参数设置称号；`rainbow` 是特殊颜色关键字。
-- 称号显示依赖 `ServerRoles` 的 text/color 同步，**编译通过 ≠ 实机跑通**，请上线前实测。
-- 两个版本都把读取/写入失败降级为日志（不再抛异常），缺失的存储文件会自动重建。
+继续使用。
+注意事项
+- 修改插件文件后建议重启服务器。
+- 请确保安装了与你服务器插件框架对应的版本。
+- 不要同时安装 EXILED 和 LabAPI 两个版本。
+- rainbow 为彩虹称号专用颜色关键字。
+- 建议通过 cb 指令添加和删除称号。
+- 升级插件前建议备份 badges.txt。

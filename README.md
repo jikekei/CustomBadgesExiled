@@ -1,293 +1,81 @@
+<div align="center">
+
 # CustomBadges
 
-CustomBadges 是一个用于 **SCP: Secret Laboratory** 的自定义玩家称号插件。
+**适用于 SCP: Secret Laboratory 的自定义玩家称号插件**
 
-插件可以根据玩家的 `UserId` 设置专属称号，并在玩家昵称上方显示指定的 **称号文字和颜色**。
+[![SCP:SL](https://img.shields.io/badge/Game-SCP%3A%20Secret%20Laboratory-red?style=flat-square)](https://store.steampowered.com/app/700330/SCP_Secret_Laboratory/)
+[![EXILED](https://img.shields.io/badge/Framework-EXILED-blue?style=flat-square)](#安装)
+[![LabAPI](https://img.shields.io/badge/Framework-LabAPI-blueviolet?style=flat-square)](#安装)
+[![Release](https://img.shields.io/github/v/release/你的用户名/CustomBadges?style=flat-square&label=Release)](https://github.com/你的用户名/CustomBadges/releases)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-项目同时提供：
+[核心特性](#核心特性) · [安装](#安装) · [指令用法](#指令用法) · [权限配置](#权限配置) · [数据与迁移](#数据与迁移) · [注意事项](#注意事项)
 
-- EXILED 版本
-- LabAPI 版本
-
-两个版本的功能基本一致，根据你的服务器使用的插件框架选择对应版本即可。
-
----
-
-## 功能
-
-- 为指定玩家设置自定义称号
-- 自定义称号文字
-- 自定义称号颜色
-- 支持彩虹动态颜色
-- 根据玩家 `UserId` 自动应用称号
-- 玩家重新进入服务器后仍然保留称号
-- 支持 RemoteAdmin 指令管理
-- 支持新增称号
-- 支持修改称号
-- 支持删除称号
-- 称号数据自动保存
-- 支持权限控制，防止普通管理员随意修改称号
-- EXILED 与 LabAPI 版本可以使用相同的称号数据
+</div>
 
 ---
 
-# 安装
+CustomBadges 支持基于玩家 `UserId` 绑定自定义称号文字与颜色，并在游戏内昵称上方实时显示。项目同时提供 **EXILED** 与 **LabAPI** 双版本，功能与数据格式完全一致。
 
-请先确认你的服务器使用的是 **EXILED** 还是 **LabAPI**。
+## 核心特性
 
-只需要安装其中一个版本，不需要同时安装两个版本。
+- **持久化绑定**：按 `UserId` 自动应用并保存称号，玩家重连或重启服务器后依然生效。
+- **自定义外观**：支持任意称号文本、静态颜色及 `rainbow` 动态彩虹效果。
+- **RemoteAdmin 管理**：通过 `cb` 指令在线新增、修改或删除称号，无需手动改文件。
+- **权限管控**：独立的管理权限节点，防止低权限管理员误改称号。
+- **双框架兼容**：EXILED 与 LabAPI 共用相同的数据格式，支持直接迁移。
 
----
+## 安装
 
-## EXILED 安装
+根据服务器使用的框架，从 [Releases](https://github.com/你的用户名/CustomBadges/releases) 下载**对应单一版本**放入插件目录并重启服务器，插件将自动生成配置与数据文件。
 
-下载：
+| 项目 | EXILED | LabAPI |
+| :--- | :--- | :--- |
+| **插件文件** | `CustomBadges-Exiled.dll` | `CustomBadges-LabAPI.dll` |
+| **安装路径** | `%APPDATA%\SCP Secret Laboratory\EXILED\Plugins\` | `%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\<端口>\` |
+| **配置文件** | `EXILED\Configs\custombadges.yml` | `LabAPI\configs\<端口>\CustomBadges-LabAPI\config.yml` |
+| **数据文件** | `EXILED\Configs\badges.txt` | `LabAPI\configs\<端口>\CustomBadges-LabAPI\badges.txt` |
 
-```txt
-CustomBadges-Exiled.dll
-```
+> [!CAUTION]
+> 请勿同时安装 EXILED 与 LabAPI 两个版本。
 
-将插件放入：
+## 指令用法
 
-```txt
-%APPDATA%\SCP Secret Laboratory\EXILED\Plugins\
-```
+在 RemoteAdmin 中使用 `cb` 指令管理称号：
 
-例如：
+| 操作 | 语法 | 示例 |
+| :--- | :--- | :--- |
+| **设置 / 修改称号** | `cb <UserId> <称号> <颜色>` | `cb 76561198000000000 VIP gold` |
+| **设置彩虹称号** | `cb <UserId> <称号> rainbow` | `cb 76561198000000000 Galaxy rainbow` |
+| **删除称号** | `cb <UserId>` | `cb 76561198000000000` |
 
-```txt
-C:\Users\Administrator\AppData\Roaming\SCP Secret Laboratory\EXILED\Plugins\
-```
+> `rainbow` 为动态彩虹特效专用颜色关键字。
 
-放入后重启服务器。
+## 权限配置
 
-插件启动后会自动创建需要的配置文件和称号数据文件。
+使用 `cb` 指令需在对应管理员组中添加以下权限，并重载权限或重启服务器：
 
-配置文件：
-
-```txt
-EXILED\Configs\custombadges.yml
-```
-
-称号数据默认保存在：
-
-```txt
-EXILED\Configs\badges.txt
-```
-
----
-
-## LabAPI 安装
-
-下载：
-
-```txt
-CustomBadges-LabAPI.dll
-```
-
-将插件放入：
-
-```txt
-%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\<服务器端口>\
-```
-
-例如服务器端口为：
-
-```txt
-7777
-```
-
-那么路径通常为：
-
-```txt
-%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\7777\
-```
-
-放入后重启服务器。
-
-插件启动后会自动创建配置文件和称号数据文件。
-
-配置文件：
-
-```txt
-LabAPI\configs\<服务器端口>\CustomBadges-LabAPI\config.yml
-```
-
-称号数据文件默认保存在对应配置目录中的：
-
-```txt
-badges.txt
-```
-
----
-
-# 使用方法
-
-插件提供 RemoteAdmin 指令：
-
-```txt
-cb
-```
-
-设置玩家称号：
-
-```txt
-cb <UserId> <称号> <颜色>
-```
-
-例如：
-
-```txt
-cb 76561198000000000 VIP gold
-```
-
-效果：
-
-```txt
-称号：VIP
-颜色：gold
-```
-
----
-
-## 彩虹称号
-
-将颜色设置为：
-
-```txt
-rainbow
-```
-
-即可使用动态彩虹称号。
-
-例如：
-
-```txt
-cb 76561198000000000 Galaxy rainbow
-```
-
-玩家将获得：
-
-```txt
-Galaxy
-```
-
-彩虹动态颜色称号。
-
----
-
-## 删除称号
-
-只输入玩家 `UserId`：
-
-```txt
-cb <UserId>
-```
-
-例如：
-
-```txt
-cb 76561198000000000
-```
-
-即可删除该玩家的自定义称号。
-
----
-
-# 权限
-
-使用 `cb` 管理指令需要对应的管理权限。
-
-默认权限：
-
-```txt
+```text
 custombadges.manage
 ```
 
-请将该权限添加到需要使用 CustomBadges 管理指令的管理员组中。
+若执行时提示 `You need 'custombadges.manage' permission to use this command.`，请检查当前管理员组是否已正确配置该权限。
 
-如果执行指令时出现：
+## 数据与迁移
 
-```txt
-You need 'custombadges.manage' permission to use this command.
-```
+称号数据自动保存于 `badges.txt`，格式为 `UserId;Title;Color`：
 
-说明当前管理员没有 CustomBadges 管理权限。
-
-添加：
-
-```txt
-custombadges.manage
-```
-
-权限后重新加载权限配置或重启服务器即可。
-
----
-
-# 称号数据
-
-插件会自动保存玩家称号，无需每次重启服务器后重新设置。
-
-默认格式：
-
-```txt
-UserId;Title;Color
-```
-
-例如：
-
-```txt
+```text
 76561198000000000;VIP;gold
 76561198000000001;Galaxy;rainbow
 ```
 
-一般情况下建议直接通过 `cb` 指令管理称号，不需要手动修改该文件。
+- 日常建议通过 `cb` 指令管理，避免手动编辑导致格式错误。
+- 在 **EXILED** 与 **LabAPI** 之间切换框架时，直接将原 `badges.txt` 复制到新框架的配置目录即可无缝沿用。
 
----
+## 注意事项
 
-# EXILED 与 LabAPI
-
-如果你的服务器安装的是：
-
-```txt
-EXILED
-```
-
-使用：
-
-```txt
-CustomBadges-Exiled.dll
-```
-
-如果你的服务器安装的是：
-
-```txt
-LabAPI
-```
-
-使用：
-
-```txt
-CustomBadges-LabAPI.dll
-```
-
-两个版本的称号数据格式一致。
-
-如果以后从 EXILED 切换到 LabAPI，或者从 LabAPI 切换到 EXILED，可以直接复制原来的：
-
-```txt
-badges.txt
-```
-
-继续使用。
-
----
-
-# 注意事项
-
-- 修改插件文件后建议重启服务器。
-- 请确保安装了与你服务器插件框架对应的版本。
-- 不要同时安装 EXILED 和 LabAPI 两个版本。
-- `rainbow` 为彩虹称号专用颜色关键字。
-- 建议通过 `cb` 指令添加和删除称号。
+- 替换或更新插件文件后请重启服务器。
 - 升级插件前建议备份 `badges.txt`。
+- 请确保安装的 `.dll` 与服务器当前插件框架匹配。

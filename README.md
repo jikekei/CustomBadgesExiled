@@ -28,7 +28,7 @@ CustomBadges 支持基于玩家 `UserId` 绑定自定义称号文字与颜色，
 
 ## 安装
 
-根据服务器使用的框架，从 [Releases](https://github.com/你的用户名/CustomBadges/releases) 下载**对应单一版本**放入插件目录并重启服务器，插件将自动生成配置与数据文件。
+根据服务器使用的框架，从 [Releases](https://github.com/jikekei/CustomBadges/releases) 下载**对应单一版本**放入插件目录并重启服务器，插件将自动生成配置与数据文件。
 
 | 项目 | EXILED | LabAPI |
 | :--- | :--- | :--- |

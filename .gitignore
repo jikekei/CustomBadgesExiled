@@ -18,3 +18,7 @@ badges.txt
 # Build artifacts
 *.nupkg
 *.snupkg
+
+# Local QA and release outputs
+/tmp/
+/dist/

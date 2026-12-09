@@ -19,7 +19,7 @@ public sealed class Main : Plugin<PluginConfig>
 
     public override string Author => "jikekei";
 
-    public override Version Version => new(1, 1, 0);
+    public override Version Version => new(1, 1, 1);
 
     public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 

@@ -28,6 +28,9 @@ CustomBadges 支持基于玩家 `UserId` 绑定自定义称号文字与颜色，
 
 ## 安装
 
+> [!NOTE]
+> SCP:SL 15.0 Public Beta（构建 27216658）请下载为 LabAPI 1.2.0 编译的测试版，仅替换 LabAPI 插件 DLL，保留现有配置和 badges.txt。EXILED 与旧版游戏请继续使用原发行版。源码构建时，可用 -p:ScpslManagedDir=… 指向相应版本的 SCPSL_Data/Managed 目录。
+
 根据服务器使用的框架，从 [Releases](https://github.com/jikekei/CustomBadges/releases) 下载**对应单一版本**放入插件目录并重启服务器，插件将自动生成配置与数据文件。
 
 | 项目 | EXILED | LabAPI |

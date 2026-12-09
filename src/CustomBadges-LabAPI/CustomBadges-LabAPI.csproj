@@ -6,7 +6,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CustomBadges-LabAPI</AssemblyName>
     <RootNamespace>CustomBadgesLabAPI</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.1.1-scpsl15-beta.1</Version>
     <Authors>jikekei</Authors>
     <Description>Custom badge plugin for SCP: Secret Laboratory using LabAPI.</Description>
     <!-- Game assemblies ship with the SCP:SL dedicated server. Change this one path to retarget. -->
@@ -20,17 +20,18 @@
     </Reference>
   </ItemGroup>
 
+  <!-- SCP:SL 15 moved game and MEC types into separate assemblies. -->
+  <ItemGroup Condition="Exists('$(ScpslManagedDir)\Northwood.SCPSL.dll')">
+    <Reference Include="Northwood.SCPSL" HintPath="$(ScpslManagedDir)\Northwood.SCPSL.dll" Private="false" />
+    <Reference Include="DigitalDust" HintPath="$(ScpslManagedDir)\DigitalDust.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('$(ScpslManagedDir)\Northwood.SCPSL.dll')">
+    <Reference Include="Assembly-CSharp" HintPath="$(ScpslManagedDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(ScpslManagedDir)\Assembly-CSharp-firstpass.dll" Private="false" />
+  </ItemGroup>
+
   <ItemGroup Label="SCP:SL / engine">
-    <!-- CommandSystem.RemoteAdminCommandHandler lives here. -->
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(ScpslManagedDir)\Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- MEC (MEC.Timing / MEC.CoroutineHandle). -->
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>$(ScpslManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="CommandSystem.Core">
       <HintPath>$(ScpslManagedDir)\CommandSystem.Core.dll</HintPath>
       <Private>false</Private>
